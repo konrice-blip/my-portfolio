@@ -1,26 +1,161 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Galaxy Background */
+  --default: #FFFFFF;
+  --lighter-purple: #E7E0FF;
+  --light-purple: #B4A4F2;
+  --purple: #8F74F4;
+  --violet: #6B21A8;
+  --dark-violet: #24104F;
+  --black: #070612;
+
+  /* Color Typography */
+  --main-white: #FFF1E3;
+  --pink: #FF7EB2;
+  --yellow: #F3B714;
+  --green: #7CA961;
+  --pastel-pink: #FFDCEA;
+  --brown: #7B542D;
+  --light-brown: #A8725C;
+
+  /* Sky Background */
+  --dark-blue: #075985;
+  --blue: #0284C7;
+  --sky-blue: #38BDF8;
+  --light-blue: #BAE6FD;
+  --faint-blue: #E0F2FE;
+
+  /* Tablet in Projects Section */
+  --gray: #BCBCBC;
+  --dark-gray: #707070;
+  --light-gray: #D9D9D9;
+  --darkish-gray: #4B4949;
+  --lavender: #EDDBFF;
+  --dark-lavender: #D9BAFF;
+  --yellow-button: #FAB83D;
+  --red-button: #EB4343;
+
+  /* Contacts */
+  --light-green: #95BE7D;
+  --light-pink: #EF8FB5;
+  --dark-brown-bg: #805646;
+
+}
+
+@theme {
+  /* Navbar */
+  --text-navbar: 2.5rem;            /* 40px */
+
+  /* About Me section */
+  --text-about-main: 6.25rem;       /* 100px */
+  --text-about-heading: 4.6875rem;  /* 75px */
+
+  /* All sections */
+  --text-section-heading: 5rem;     /* 80px */
+  --text-subheading: 2.5rem;        /* 40px */
+
+  /* Experiences / Projects / Contacts */
+  --text-position: 2.8125rem;       /* 45px */
+  --text-details: 2.375rem;         /* 38px */
+  --text-description: 2.5rem;       /* 40px */
+  --text-project-heading: 3.4375rem; /* 55px */
+  --text-ads: 1.875rem;             /* 30px */
+
+  /* Footer */
+  --text-footer: 2.1875rem;         /* 35px */
+
+
+  /* Galaxy Background */
+  --color-default: var(--default);
+  --color-lighter-purple: var(--lighter-purple);
+  --color-light-purple: var(--light-purple);
+  --color-purple: var(--purple);
+  --color-violet: var(--violet);
+  --color-dark-violet: var(--dark-violet);
+  --color-galaxy-black: var(--black);
+
+  /* Color Typography */
+  --color-main-white: var(--main-white);
+  --color-pink: var(--pink);
+  --color-yellow: var(--yellow);
+  --color-green: var(--green);
+  --color-pastel-pink: var(--pastel-pink);
+  --color-brown: var(--brown);
+  --color-light-brown: var(--light-brown);
+
+  /* Sky Background */
+  --color-dark-blue: var(--dark-blue);
+  --color-blue: var(--blue);
+  --color-sky-blue: var(--sky-blue);
+  --color-light-blue: var(--light-blue);
+  --color-faint-blue: var(--faint-blue);
+
+  /* Tablet in Projects Section */
+  --color-gray: var(--gray);
+  --color-dark-gray: var(--dark-gray);
+  --color-light-gray: var(--light-gray);
+  --color-darkish-gray: var(--darkish-gray);
+  --color-lavender: var(--lavender);
+  --color-dark-lavender: var(--dark-lavender);
+  --color-yellow-button: var(--yellow-button);
+  --color-red-button: var(--red-button);
+
+  /* Contacts */
+  --color-light-green: var(--light-green);
+  --color-light-pink: var(--light-pink);
+  --color-dark-brown-bg: var(--dark-brown-bg);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jersey), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-jersey), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+
+@utility bg-gradient-galaxy {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-galaxy-black) 0%,
+    var(--color-dark-violet) 15%,
+    var(--color-violet) 30%,
+    var(--color-purple) 45%,
+    var(--color-light-purple) 60%,
+    var(--color-lighter-purple) 80%,
+    var(--color-default) 100%
+  );
+  background-repeat: no-repeat;
+}
+
+@utility bg-gradient-sky {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-default) 0%,
+    var(--color-faint-blue) 10%,
+    var(--color-light-blue) 20%,
+    var(--color-sky-blue) 30%,
+    var(--color-blue) 40%,
+    var(--color-dark-blue) 50%,
+    var(--color-blue) 60%,
+    var(--color-blue) 70%,
+    var(--color-sky-blue) 80%,
+    var(--color-light-blue) 90%,
+    var(--color-faint-blue) 100%
+  );
+  background-repeat: no-repeat;
+}
+
+@layer base {
+  html {
+    @apply font-sans;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply text-white bg-galaxy-black;
+    font-synthesis: none;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading font-normal;
+  }
 }
