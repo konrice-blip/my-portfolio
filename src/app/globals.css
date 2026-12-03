@@ -10,6 +10,10 @@
   --dark-violet: #24104F;
   --black: #070612;
 
+  /* Navbar */
+  --navbar-border: #3b82f64d;
+  --navbar-bg: #1e1b4bd9;
+
   /* Color Typography */
   --main-white: #FFF1E3;
   --pink: #FF7EB2;
@@ -74,6 +78,10 @@
   --color-violet: var(--violet);
   --color-dark-violet: var(--dark-violet);
   --color-galaxy-black: var(--black);
+
+  /* Navbar */
+  --color-navbar-border: var(--navbar-border);
+  --color-navbar-bg: var(--navbar-bg);
 
   /* Color Typography */
   --color-main-white: var(--main-white);
