@@ -54,8 +54,8 @@ export default function Navbar() {
   };
 
   return (
-  <header className="pointer-events-none fixed inset-x-0 top-6 z-50 flex justify-center px-4">
-    <nav className="pointer-events-auto flex h-36 w-full max-w-380 items-center justify-between rounded-full border border-navbar-border bg-navbar-bg/65 px-4 py-7.5 backdrop-blur-md">
+  <header className="pointer-events-none fixed inset-x-0 top-[clamp(0.5rem,1.25vw,1.5rem)] z-50 flex justify-center px-3 md:px-4">
+    <nav className="pointer-events-auto flex h-[clamp(3.25rem,6vw,9rem)] w-full items-center justify-between rounded-full border border-navbar-border bg-navbar-bg/65 px-4 backdrop-blur-md md:max-w-[79vw]">
       <ul className="flex w-full items-center justify-evenly">
         {links.map(({ label, id }) => {
           const isActive = active === id;
@@ -65,7 +65,7 @@ export default function Navbar() {
               <a
                 href={`#${id}`}
                 onClick={(e) => handleClick(e, id)}
-                className={`font-['Jersey_25'] text-[40px] leading-10 font-normal not-italic tracking-[1.6px] transition-colors duration-300 ${
+                className={`font-['Jersey_25'] text-navbar leading-none font-normal not-italic tracking-[0.04em] transition-colors duration-300 ${
                   isActive ? "text-white" : "text-[rgba(226,232,240,0.8)]"
                 }`}
               >
@@ -74,10 +74,23 @@ export default function Navbar() {
 
               {isActive && (
                 <motion.span
-                  layoutId="nav-dot"
+                  layoutId="nav-star"
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  className="absolute -bottom-4 left-1/2 size-3 -translate-x-1/2 rounded-full bg-[#D8C8FF]"
-                />
+                  className="absolute top-full left-1/2 mt-[clamp(0.125rem,0.6vw,0.75rem)] size-[clamp(0.75rem,1.25vw,1.5rem)] -translate-x-1/2"
+                >
+                  <motion.svg
+                    viewBox="0 0 24 24"
+                    className="size-full fill-light-purple"
+                    style={{
+                      filter:
+                        "drop-shadow(0 0 4px #B4A4F2) drop-shadow(0 0 10px #8F74F4)",
+                    }}
+                    animate={{ scale: [1, 1.15, 1], opacity: [0.85, 1, 0.85] }}
+                    transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+                  >
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                  </motion.svg>
+                </motion.span>
               )}
             </li>
           );

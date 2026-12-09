@@ -7,37 +7,37 @@ import { AnimatePresence, motion } from "motion/react";
 const icons = [
   {
     name: "gmail",
-    label: "Gmail",
+    label: "raizaliteratos@gmail.com",
     link: "mailto:raizaliteratos@gmail.com",
-    image: "/icons/contacts/email.svg",
+    image: "/logos/contacts/email.svg",
     scale: 1
   },
   {
     name: "github",
-    label: "GitHub",
+    label: "github.com/konrice-blip",
     link: "https://github.com/konrice-blip",
-    image: "/icons/contacts/github.svg",
+    image: "/logos/contacts/github.svg",
     scale: 1
   },
   {
     name: "linkedin",
     label: "LinkedIn",
     link: null,
-    image: "/icons/contacts/linkedin.svg",
+    image: "/logos/contacts/linkedin.svg",
     scale: 1
   },
   {
     name: "phone",
     label: "Phone",
     link: null,
-    image: "/icons/contacts/phone.svg",
+    image: "/logos/contacts/phone.svg",
     scale: 0.8,
   },
   {
     name: "resume",
     label: "Resume",
     link: null,
-    image: "/icons/contacts/resume.svg",
+    image: "/logos/contacts/resume.svg",
     scale: 1
   },
 ] as const;
@@ -54,7 +54,7 @@ export default function ContactsIcon({ exclude = [] }: SocialIconsProps) {
   const visibleIcons = icons.filter((icon) => !exclude.includes(icon.name));
 
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex items-center gap-[clamp(0.5rem,0.667vw,1rem)]">
       {visibleIcons.map(({ name, label, link, image, scale }) => {
         const isHovered = hovered === name;
         const isExternal = link?.startsWith("http");
@@ -68,16 +68,16 @@ export default function ContactsIcon({ exclude = [] }: SocialIconsProps) {
         const content = (
           <>
             {/* same fixed box for every icon, so they all take up equal space */}
-            <span className="flex size-24 shrink-0 items-center justify-center">
-  <Image
-    src={image}
-    alt=""
-    width={100}
-    height={100}
-    style={{ transform: `scale(${scale})` }}
-    className="size-20 object-contain"
-  />
-</span>
+            <span className="flex size-[clamp(2.5rem,4vw,6rem)] shrink-0 items-center justify-center">
+              <Image
+                src={image}
+                alt=""
+                width={100}
+                height={100}
+                style={{ transform: `scale(${scale})` }}
+                className="size-5/6 object-contain"
+              />
+            </span>
 
             <AnimatePresence initial={false}>
               {isHovered && (
@@ -88,7 +88,7 @@ export default function ContactsIcon({ exclude = [] }: SocialIconsProps) {
                   transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
                   className="overflow-hidden whitespace-nowrap"
                 >
-                  <span className="block pr-6 pl-1 font-['Jersey_25'] text-[32px] leading-8 tracking-[1.6px] text-white">
+                  <span className="block pr-[clamp(0.75rem,0.8vw,1.5rem)] pl-1 font-['Jersey_25'] text-[clamp(1rem,1.333vw,2rem)] leading-none tracking-[0.05em] text-white">
                     {label}
                   </span>
                 </motion.span>

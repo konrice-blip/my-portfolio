@@ -49,15 +49,6 @@ export const navbar: NavItem[] = [
   { label: "Contacts", href: "#contacts" },
 ];
 
-/* ---------- About Me ---------- */
-
-export const about = {
-  name: "RAIZA JENISS S. LITERATOS",
-  title: "FRONT-END DEVELOPER & UI/UX DESIGNER",
-  tagline: "Bringing ideas down to Earth.",
-};
-
-
 /* ---------- Tech Stack ---------- */
 
 export const technicalSkills: SkillGroup[] = [
