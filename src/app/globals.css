@@ -49,26 +49,25 @@
 
 @theme {
   /* Navbar */
-  --text-navbar: 2.5rem;            /* 40px */
+  --text-navbar: clamp(0.875rem, 1.667vw, 2.5rem);               /* 40px design */
 
   /* About Me section */
-  --text-about-main: 6.25rem;       /* 100px */
-  --text-about-heading: 4.6875rem;  /* 75px */
+  --text-about-main: clamp(2rem, 4.167vw, 6.25rem);              /* 100px design */
+  --text-about-heading: clamp(1.5rem, 3.125vw, 4.6875rem);       /* 75px design */
 
   /* All sections */
-  --text-section-heading: 5rem;     /* 80px */
-  --text-subheading: 2.5rem;        /* 40px */
+  --text-section-heading: clamp(1.5rem, 3.333vw, 5rem);          /* 80px design */
+  --text-subheading: clamp(0.875rem, 1.667vw, 2.5rem);           /* 40px design */
 
   /* Experiences / Projects / Contacts */
-  --text-position: 2.8125rem;       /* 45px */
-  --text-details: 2.375rem;         /* 38px */
-  --text-description: 2.5rem;       /* 40px */
-  --text-project-heading: 3.4375rem; /* 55px */
-  --text-ads: 1.875rem;             /* 30px */
+  --text-position: clamp(1rem, 1.875vw, 2.8125rem);              /* 45px design */
+  --text-details: clamp(0.875rem, 1.583vw, 2.375rem);            /* 38px design */
+  --text-description: clamp(0.875rem, 1.667vw, 2.5rem);          /* 40px design */
+  --text-project-heading: clamp(1.25rem, 2.292vw, 3.4375rem);    /* 55px design */
+  --text-ads: clamp(0.75rem, 1.25vw, 1.875rem);                  /* 30px design */
 
   /* Footer */
-  --text-footer: 2.1875rem;         /* 35px */
-
+  --text-footer: clamp(0.75rem, 1.458vw, 2.1875rem);             /* 35px design */
 
   /* Galaxy Background */
   --color-default: var(--default);
