@@ -1,8 +1,10 @@
 "use client";
 
+
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
+
 
 const icons = [
   {
@@ -42,16 +44,21 @@ const icons = [
   },
 ] as const;
 
+
 export type SocialIconName = (typeof icons)[number]["name"];
+
 
 export interface SocialIconsProps {
   exclude?: SocialIconName[];
 }
 
+
 export default function ContactsIcon({ exclude = [] }: SocialIconsProps) {
   const [hovered, setHovered] = useState<SocialIconName | null>(null);
 
+
   const visibleIcons = icons.filter((icon) => !exclude.includes(icon.name));
+
 
   return (
     <div className="flex items-center gap-[clamp(0.5rem,0.667vw,1rem)]">
@@ -59,11 +66,13 @@ export default function ContactsIcon({ exclude = [] }: SocialIconsProps) {
         const isHovered = hovered === name;
         const isExternal = link?.startsWith("http");
 
+
         const pillClass = `flex items-center rounded-full border p-1 backdrop-blur-sm transition-colors duration-300 ${
           isHovered
             ? "border-white/40 bg-white/20"
             : "border-transparent bg-transparent"
         }`;
+
 
         const content = (
           <>
@@ -78,6 +87,7 @@ export default function ContactsIcon({ exclude = [] }: SocialIconsProps) {
                 className="size-5/6 object-contain"
               />
             </span>
+
 
             <AnimatePresence initial={false}>
               {isHovered && (
@@ -97,12 +107,14 @@ export default function ContactsIcon({ exclude = [] }: SocialIconsProps) {
           </>
         );
 
+
         const handlers = {
           onMouseEnter: () => setHovered(name),
           onMouseLeave: () => setHovered(null),
           onFocus: () => setHovered(name),
           onBlur: () => setHovered(null),
         };
+
 
         // no link yet: still shows the pill on hover, but isn't clickable
         if (!link) {
@@ -112,6 +124,7 @@ export default function ContactsIcon({ exclude = [] }: SocialIconsProps) {
             </span>
           );
         }
+
 
         return (
           <a

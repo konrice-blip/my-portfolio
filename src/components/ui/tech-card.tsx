@@ -1,6 +1,9 @@
 import Image from "next/image";
+import Marquee from "./marquee";
+
 
 export type TechCategory = "Tools" | "Languages" | "Frameworks";
+
 
 export interface TechCardLogos {
   label: string;
@@ -8,6 +11,7 @@ export interface TechCardLogos {
   color: string; // label color shown in the single card
   category?: TechCategory;
 }
+
 
 const techCard: TechCardLogos[] = [
   { label: "Canva", logo: "/logos/tech-stack-card/canva.svg", color: "#00C4CC", category: "Tools" },
@@ -30,44 +34,66 @@ const techCard: TechCardLogos[] = [
   { label: "Claude AI", logo: "/logos/tech-stack-card/claude-ai.svg", color: "#663399", category: "Tools" },
 ];
 
+
 // pass a category (bundle) OR a label (single), never both
-export type TechCardProps =
+export type TechCardProps = (
   | { category: TechCategory; label?: never }
   | { label: string; category?: never }
-  | { category?: never; label?: never };
+  | { category?: never; label?: never }
+) & {
+  direction?: "left" | "right";
+  duration?: number;
+};
+
 
 /* white pill, used for bundles */
 function BundleCard({ label, logo }: TechCardLogos) {
   return (
-    <div className="relative flex h-22.25 w-fit items-center gap-4 pr-8 pl-6">
-      {/* background only, so the 80% opacity doesn't touch the logo or label */}
+    <div className="relative flex w-max shrink-0 items-center gap-[clamp(0.5rem,0.667vw,1rem)] p-1 pr-[clamp(0.75rem,0.8vw,1.5rem)]">
+      {/* background only, so the opacity doesn't touch the logo or label */}
       <div
         aria-hidden
-        className="absolute inset-0 rounded-[50px] border border-[#D4CBCB] bg-[#FFFAF5]/70"
+        className="absolute inset-0 rounded-full border border-[#D4CBCB] bg-[#FFFAF5]/70"
       />
 
-      <span className="relative flex size-14 shrink-0 items-center justify-center">
-        <Image src={logo} alt="" width={56} height={56} className="size-12 object-contain" />
+
+      <span className="relative flex size-[clamp(2.5rem,4vw,6rem)] shrink-0 items-center justify-center">
+        <Image
+          src={logo}
+          alt=""
+          width={100}
+          height={100}
+          className="size-5/6 object-contain"
+        />
       </span>
 
-      <span className="relative whitespace-nowrap font-['Jersey_25'] text-[32px] leading-8 tracking-[1.6px] text-slate-800">
+
+      <span className="relative whitespace-nowrap font-['Jersey_25'] text-ads leading-none tracking-[0.05em] text-slate-800">
         {label}
       </span>
     </div>
   );
 }
 
+
 /* lavender card, used when a single label is shown */
 function SingleCard({ label, logo, color }: TechCardLogos) {
   return (
-    <div className="flex w-fit items-center gap-6 rounded-2xl bg-[#D9BDFF] px-5 py-3">
-      <span className="flex size-16 shrink-0 items-center justify-center">
-        <Image src={logo} alt="" width={64} height={64} className="size-16 object-contain" />
+    <div className="flex w-fit items-center gap-[clamp(0.5rem,0.667vw,1rem)] rounded-2xl bg-[#D9BDFF] p-1 pr-[clamp(0.75rem,0.8vw,1.5rem)]">
+      <span className="flex size-[clamp(2rem,3vw,4.5rem)] shrink-0 items-center justify-center">
+        <Image
+          src={logo}
+          alt=""
+          width={100}
+          height={100}
+          className="size-4/5 object-contain"
+        />
       </span>
+
 
       <span
         style={{ color }}
-        className="font-['Jersey_25'] text-[40px] leading-10 tracking-[1.6px]"
+        className="font-['Jersey_25'] text-ads leading-none tracking-[0.05em]"
       >
         {label}
       </span>
@@ -75,7 +101,17 @@ function SingleCard({ label, logo, color }: TechCardLogos) {
   );
 }
 
-export default function TechCard({ category, label }: TechCardProps) {
+
+const MIN_CARDS = 10; // looping rows repeat their cards up to this many per group
+const MIN_TO_LOOP = 5; // rows with fewer cards than this stay static
+
+
+export default function TechCard({
+  category,
+  label,
+  direction,
+  duration,
+}: TechCardProps) {
   // single label
   if (label) {
     const item = techCard.find(
@@ -84,16 +120,49 @@ export default function TechCard({ category, label }: TechCardProps) {
     return item ? <SingleCard {...item} /> : null;
   }
 
-  // bundle or everything
+
   const items = category
     ? techCard.filter((t) => t.category === category)
     : techCard;
 
+
+  // too few cards to fill the window: plain left-aligned row, no loop
+  if (items.length < MIN_TO_LOOP) {
+    return (
+      <ul className="flex flex-wrap gap-[clamp(0.75rem,1.25vw,1.5rem)]">
+        {items.map((item) => (
+          <li key={item.label}>
+            <BundleCard {...item} />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+
+  const repeats = Math.max(1, Math.ceil(MIN_CARDS / items.length));
+  const group = Array.from({ length: repeats }, () => items).flat();
+
+
   return (
-    <div className="flex flex-wrap justify-center gap-6">
-      {items.map((item) => (
-        <BundleCard key={item.label} {...item} />
+    <Marquee direction={direction} duration={duration}>
+      {/* two identical groups: when the track has moved -50%, it's exactly one group over, so it loops seamlessly */}
+      {[0, 1].map((copy) => (
+        <ul
+          key={copy}
+          aria-hidden={copy === 1 || undefined}
+          className="flex shrink-0 gap-[clamp(0.75rem,1.25vw,1.5rem)] pr-[clamp(0.75rem,1.25vw,1.5rem)]"
+        >
+          {group.map((item, i) => (
+            <li
+              key={`item.label-{i}`}
+              aria-hidden={i >= items.length || undefined}
+            >
+              <BundleCard {...item} />
+            </li>
+          ))}
+        </ul>
       ))}
-    </div>
+    </Marquee>
   );
 }
