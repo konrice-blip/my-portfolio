@@ -155,7 +155,7 @@ export default function TechCard({
         >
           {group.map((item, i) => (
             <li
-              key={`item.label-{i}`}
+              key={`${item.label}-${i}`}
               aria-hidden={i >= items.length || undefined}
             >
               <BundleCard {...item} />
