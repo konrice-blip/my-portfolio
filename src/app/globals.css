@@ -158,7 +158,7 @@
   }
 
   body {
-    @apply text-white bg-galaxy-black;
+    @apply text-white;
     font-synthesis: none;
   }
 
