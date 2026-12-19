@@ -8,30 +8,29 @@ export type TechCategory = "Tools" | "Languages" | "Frameworks";
 export interface TechCardLogos {
   label: string;
   logo: string;
-  color: string; // label color shown in the single card
   category?: TechCategory;
 }
 
 
 const techCard: TechCardLogos[] = [
-  { label: "Canva", logo: "/logos/tech-stack-card/canva.svg", color: "#00C4CC", category: "Tools" },
-  { label: "C Programming", logo: "/logos/tech-stack-card/clanguage.svg", color: "#00599C", category: "Languages" },
-  { label: "CSS", logo: "/logos/tech-stack-card/css.svg", color: "#663399", category: "Languages" },
-  { label: "Figma", logo: "/logos/tech-stack-card/figma.svg", color: "#F24E1E", category: "Tools" },
-  { label: "Git", logo: "/logos/tech-stack-card/git.svg", color: "#F05032", category: "Tools" },
-  { label: "GitHub", logo: "/logos/tech-stack-card/github.svg", color: "#181717", category: "Tools" },
-  { label: "HTML", logo: "/logos/tech-stack-card/html.svg", color: "#FF4D4D", category: "Languages" },
-  { label: "ibis Paint X", logo: "/logos/tech-stack-card/ibispaintx.svg", color: "#F0467D", category: "Tools" },
-  { label: "JavaScript", logo: "/logos/tech-stack-card/javascript.svg", color: "#FFE135", category: "Languages" },
-  { label: "Node.js", logo: "/logos/tech-stack-card/node-js.svg", color: "#339933", category: "Tools" },
-  { label: "React", logo: "/logos/tech-stack-card/react.svg", color: "#2BB5D8", category: "Frameworks" },
-  { label: "TypeScript", logo: "/logos/tech-stack-card/typescript.svg", color: "#3178C6", category: "Languages" },
-  { label: "Vercel", logo: "/logos/tech-stack-card/vercel.svg", color: "#000000", category: "Tools" },
-  { label: "Vite", logo: "/logos/tech-stack-card/vite.svg", color: "#646CFF", category: "Tools" },
-  { label: "VS Code", logo: "/logos/tech-stack-card/vs-code.svg", color: "#007ACC", category: "Tools" },
-  { label: "Tailwind CSS", logo: "/logos/tech-stack-card/tailwind-css.svg", color: "#06B6D4", category: "Frameworks" },
-  { label: "Next.js", logo: "/logos/tech-stack-card/next-js.svg", color: "#000000", category: "Frameworks" },
-  { label: "Claude AI", logo: "/logos/tech-stack-card/claude-ai.svg", color: "#663399", category: "Tools" },
+  { label: "Canva", logo: "/logos/tech-stack-card/canva.svg", category: "Tools" },
+  { label: "C Programming", logo: "/logos/tech-stack-card/clanguage.svg", category: "Languages" },
+  { label: "CSS", logo: "/logos/tech-stack-card/css.svg", category: "Languages" },
+  { label: "Figma", logo: "/logos/tech-stack-card/figma.svg", category: "Tools" },
+  { label: "Git", logo: "/logos/tech-stack-card/git.svg", category: "Tools" },
+  { label: "GitHub", logo: "/logos/tech-stack-card/github.svg", category: "Tools" },
+  { label: "HTML", logo: "/logos/tech-stack-card/html.svg", category: "Languages" },
+  { label: "ibis Paint X", logo: "/logos/tech-stack-card/ibispaintx.svg", category: "Tools" },
+  { label: "JavaScript", logo: "/logos/tech-stack-card/javascript.svg", category: "Languages" },
+  { label: "Node.js", logo: "/logos/tech-stack-card/node-js.svg", category: "Tools" },
+  { label: "React", logo: "/logos/tech-stack-card/react.svg", category: "Frameworks" },
+  { label: "TypeScript", logo: "/logos/tech-stack-card/typescript.svg", category: "Languages" },
+  { label: "Vercel", logo: "/logos/tech-stack-card/vercel.svg", category: "Tools" },
+  { label: "Vite", logo: "/logos/tech-stack-card/vite.svg", category: "Tools" },
+  { label: "VS Code", logo: "/logos/tech-stack-card/vs-code.svg", category: "Tools" },
+  { label: "Tailwind CSS", logo: "/logos/tech-stack-card/tailwind-css.svg", category: "Frameworks" },
+  { label: "Next.js", logo: "/logos/tech-stack-card/next-js.svg", category: "Frameworks" },
+  { label: "Claude AI", logo: "/logos/tech-stack-card/claude-ai.svg", category: "Tools" },
 ];
 
 
@@ -77,7 +76,7 @@ function BundleCard({ label, logo }: TechCardLogos) {
 
 
 /* lavender card, used when a single label is shown */
-function SingleCard({ label, logo, color }: TechCardLogos) {
+function SingleCard({ label, logo }: TechCardLogos) {
   return (
     <div className="flex w-fit items-center gap-[clamp(0.5rem,0.667vw,1rem)] rounded-2xl bg-[#D9BDFF] p-1 pr-[clamp(0.75rem,0.8vw,1.5rem)]">
       <span className="flex size-[clamp(2rem,3vw,4.5rem)] shrink-0 items-center justify-center">
@@ -92,8 +91,7 @@ function SingleCard({ label, logo, color }: TechCardLogos) {
 
 
       <span
-        style={{ color }}
-        className="font-['Jersey_25'] text-ads leading-none tracking-[0.05em]"
+        className="font-['Jersey_25'] text-ads leading-none tracking-[0.05em] text-[#1E1E1E]"
       >
         {label}
       </span>
