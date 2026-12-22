@@ -133,26 +133,6 @@
   --color-light-green: var(--light-green);
   --color-light-pink: var(--light-pink);
   --color-dark-brown-bg: var(--dark-brown-bg);
-
-  /* Projects Section */
-  --color-proj-frame: var(--proj-frame);
-  --color-proj-window: var(--proj-window);
-  --color-proj-panel: var(--proj-panel);
-  --color-proj-photo: var(--proj-photo);
-  --color-proj-tab-active: var(--proj-tab-active);
-  --color-proj-tab-inactive: var(--proj-tab-inactive);
-  --color-proj-text: var(--proj-text);
-  --color-proj-btn: var(--proj-btn);
-  --color-proj-btn-text: var(--proj-btn-text);
-  --color-proj-chip: var(--proj-chip);
-  --color-proj-chip-text: var(--proj-chip-text);
-  --color-proj-toggle-track: var(--proj-toggle-track);
-  --color-proj-toggle-knob: var(--proj-toggle-knob);
-  --color-proj-toggle-icon: var(--proj-toggle-icon);
-  --color-proj-dot-yellow: var(--proj-dot-yellow);
-  --color-proj-dot-red: var(--proj-dot-red);
-
-  --radius-proj-btn: 4px;
 }
 
 /* Dark Mode of Projects Section */
@@ -178,6 +158,26 @@
 @theme inline {
   --font-sans: var(--font-jersey), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-jersey), ui-sans-serif, system-ui, sans-serif;
+
+  /* Projects Section */
+  --color-proj-frame: var(--proj-frame);
+  --color-proj-window: var(--proj-window);
+  --color-proj-panel: var(--proj-panel);
+  --color-proj-photo: var(--proj-photo);
+  --color-proj-tab-active: var(--proj-tab-active);
+  --color-proj-tab-inactive: var(--proj-tab-inactive);
+  --color-proj-text: var(--proj-text);
+  --color-proj-btn: var(--proj-btn);
+  --color-proj-btn-text: var(--proj-btn-text);
+  --color-proj-chip: var(--proj-chip);
+  --color-proj-chip-text: var(--proj-chip-text);
+  --color-proj-toggle-track: var(--proj-toggle-track);
+  --color-proj-toggle-knob: var(--proj-toggle-knob);
+  --color-proj-toggle-icon: var(--proj-toggle-icon);
+  --color-proj-dot-yellow: var(--proj-dot-yellow);
+  --color-proj-dot-red: var(--proj-dot-red);
+
+  --radius-proj-btn: 4px;
 }
 
 
