@@ -50,10 +50,13 @@ export type SocialIconName = (typeof icons)[number]["name"];
 
 export interface SocialIconsProps {
   exclude?: SocialIconName[];
+  showLabels?: boolean; // set to false where there's no room for the hover label (mobile drawer)
 }
 
-
-export default function ContactsIcon({ exclude = [] }: SocialIconsProps) {
+export default function ContactsIcon({
+  exclude = [],
+  showLabels = true,
+}: SocialIconsProps) {
   const [hovered, setHovered] = useState<SocialIconName | null>(null);
 
 
@@ -108,12 +111,14 @@ export default function ContactsIcon({ exclude = [] }: SocialIconsProps) {
         );
 
 
-        const handlers = {
-          onMouseEnter: () => setHovered(name),
-          onMouseLeave: () => setHovered(null),
-          onFocus: () => setHovered(name),
-          onBlur: () => setHovered(null),
-        };
+        const handlers = showLabels
+          ? {
+              onMouseEnter: () => setHovered(name),
+              onMouseLeave: () => setHovered(null),
+              onFocus: () => setHovered(name),
+              onBlur: () => setHovered(null),
+            }
+          : {};
 
 
         // no link yet: still shows the pill on hover, but isn't clickable
