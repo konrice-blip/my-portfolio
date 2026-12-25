@@ -255,7 +255,7 @@ function MobileNav({ active, onNavigate }: NavProps) {
 
                   {/* socials */}
                   <div className="mt-auto flex justify-center border-t border-white/20 px-2 pt-3">
-                    <ContactsIcon exclude={["resume"]} showLabels={false} />
+                    <ContactsIcon showLabels={false} />
                   </div>
                 </div>
               </div>
