@@ -30,6 +30,25 @@
   --light-blue: #BAE6FD;
   --faint-blue: #E0F2FE;
 
+  /* Light Mode in Projects Section */
+
+  --proj-frame: #5a4a8c;          /* window frame + title bar */
+  --proj-window: #f3e8ff;         /* window body */
+  --proj-panel: #ffffff;          /* description panel */
+  --proj-photo: #e6d3fa;          /* project image box */
+  --proj-tab-active: #f3e8ff;
+  --proj-tab-inactive: #c9b3ea;
+  --proj-text: #3b1f5e;
+  --proj-btn: #b3267f;            /* Live Demo button */
+  --proj-btn-text: #ffffff;
+  --proj-chip: #7b4fc9;           /* tech chips */
+  --proj-chip-text: #ffffff;
+  --proj-toggle-track: #e6d3fa;
+  --proj-toggle-knob: #ffc93c;    /* sun */
+  --proj-toggle-icon: #b98004;
+  --proj-dot-yellow: #f5b731;     /* window dots */
+  --proj-dot-red: #e5484d;
+
   /* Tablet in Projects Section */
   --projects-bar: #4b4949;
   --projects-surface: #d9d9d9;
@@ -116,9 +135,49 @@
   --color-dark-brown-bg: var(--dark-brown-bg);
 }
 
+/* Dark Mode of Projects Section */
+[data-theme="dark"] {
+  --proj-frame: #140f26;
+  --proj-window: #231b40;
+  --proj-panel: #2f2552;
+  --proj-photo: #e6d3fa;          /* stays lavender, like your Figma */
+  --proj-tab-active: #3a2e66;
+  --proj-tab-inactive: #2f2552;
+  --proj-text: #ffffff;
+  --proj-btn: #ff7ac0;
+  --proj-btn-text: #3b1f5e;
+  --proj-chip: #7b4fc9;           /* same as light */
+  --proj-chip-text: #ffffff;
+  --proj-toggle-track: #3a2e66;
+  --proj-toggle-knob: #f3e8ff;    /* moon */
+  --proj-toggle-icon: #3b1f5e;
+  --proj-dot-yellow: #f5b731;
+  --proj-dot-red: #e5484d;
+}
+
 @theme inline {
   --font-sans: var(--font-jersey), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-jersey), ui-sans-serif, system-ui, sans-serif;
+
+  /* Projects Section */
+  --color-proj-frame: var(--proj-frame);
+  --color-proj-window: var(--proj-window);
+  --color-proj-panel: var(--proj-panel);
+  --color-proj-photo: var(--proj-photo);
+  --color-proj-tab-active: var(--proj-tab-active);
+  --color-proj-tab-inactive: var(--proj-tab-inactive);
+  --color-proj-text: var(--proj-text);
+  --color-proj-btn: var(--proj-btn);
+  --color-proj-btn-text: var(--proj-btn-text);
+  --color-proj-chip: var(--proj-chip);
+  --color-proj-chip-text: var(--proj-chip-text);
+  --color-proj-toggle-track: var(--proj-toggle-track);
+  --color-proj-toggle-knob: var(--proj-toggle-knob);
+  --color-proj-toggle-icon: var(--proj-toggle-icon);
+  --color-proj-dot-yellow: var(--proj-dot-yellow);
+  --color-proj-dot-red: var(--proj-dot-red);
+
+  --radius-proj-btn: 4px;
 }
 
 
