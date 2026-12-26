@@ -21,32 +21,32 @@ interface TechStackIcon {
 }
 
 // files in /public are served from the site root, so no "public" in the path
-const ICON_PATH = "/icons/tech-stack";
+const TECHSTACK_ICON_PATH = "/icons/tech-stack";
 
 const techStackBg: TechStackIcon[] = [
   {
     id: "ufo-top",
-    src: `${ICON_PATH}/ufo-top.svg`,
+    src: `${TECHSTACK_ICON_PATH}/ufo-top.svg`,
     className: "top-0 left-1/2 w-[60vw] -translate-x-1/2 lg:w-[40vw]",
   },
   {
     id: "ufo-bottom",
-    src: `${ICON_PATH}/ufo-bottom.svg`,
+    src: `${TECHSTACK_ICON_PATH}/ufo-bottom.svg`,
     className: "bottom-0 left-1/2 w-[50vw] -translate-x-1/2 lg:w-[32vw]",
   },
   {
     id: "stars",
-    src: `${ICON_PATH}/stars.svg`,
+    src: `${TECHSTACK_ICON_PATH}/stars.svg`,
     className: "top-[13vw] left-0 w-[20vw] lg:w-[13vw]",
   },
   {
   id: "rocket",
-  src: `${ICON_PATH}/rocket.svg`,
+  src: `${TECHSTACK_ICON_PATH}/rocket.svg`,
   className: "-top-[2vw] -right-[10vw] w-[45vw] lg:-right-[9vw] lg:w-[32vw]",
 },
 {
   id: "comet",
-  src: `${ICON_PATH}/comet.svg`,
+  src: `${TECHSTACK_ICON_PATH}/comet.svg`,
   className: "top-[47vw] right-[3vw] w-[36vw] lg:w-[26vw]",
 },
 ];
