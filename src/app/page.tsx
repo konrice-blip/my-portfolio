@@ -10,7 +10,7 @@ export default function Home() {
         <AboutMe />
         <TechStack />
       </div>
-      <div>
+      <div className="mt-20">
         <Projects />
       </div>
     </div>

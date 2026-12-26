@@ -86,6 +86,11 @@
   --text-project-heading: clamp(1.25rem, 2.292vw, 3.4375rem);    /* 55px design */
   --text-ads: clamp(0.75rem, 1.25vw, 1.875rem);                  /* 30px design */
 
+  /* Mobile (400px design) */
+  --text-mobile-heading: 6.7vw;  /* about 27px */
+  --text-mobile-body: 3.3vw;     /* about 13px */
+  --text-mobile-small: 3vw;      /* 12px */
+
   /* Footer */
   --text-footer: clamp(0.75rem, 1.458vw, 2.1875rem);             /* 35px design */
 
@@ -138,17 +143,17 @@
 /* Dark Mode of Projects Section */
 [data-theme="dark"] {
   --proj-frame: #140f26;
-  --proj-window: #231b40;
+  --proj-window: #3a2e66;
   --proj-panel: #2f2552;
   --proj-photo: #e6d3fa;          /* stays lavender, like your Figma */
   --proj-tab-active: #3a2e66;
-  --proj-tab-inactive: #2f2552;
+  --proj-tab-inactive: #231b40;
   --proj-text: #ffffff;
   --proj-btn: #ff7ac0;
   --proj-btn-text: #3b1f5e;
   --proj-chip: #7b4fc9;           /* same as light */
   --proj-chip-text: #ffffff;
-  --proj-toggle-track: #3a2e66;
+  --proj-toggle-track: #4a3b7a;
   --proj-toggle-knob: #f3e8ff;    /* moon */
   --proj-toggle-icon: #3b1f5e;
   --proj-dot-yellow: #f5b731;
